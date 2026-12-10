@@ -5,18 +5,18 @@ situation it was played in, the choice made and whether it won the point. This p
 steps — look at it, find its structure, model it, then test the models honestly on data they have not seen. It is
 rebuilt by `tools/analysis/collect.js` and `tools/analysis/analyze.js`.
 
-**The data:** 58,794 shots from 312 short sets of self-play (every
+**The data:** 57,683 shots from 312 short sets of self-play (every
 player against every other, twice). Each row: 16 numbers describing the situation (how stretched the
 hitter is, contact height, incoming pace and spin, both players' positions, where the shot is aimed relative to the
 opponent, the rally length, the ratings involved), the stroke, the tactic chosen, and the label — whether the hitter
-went on to win the point (46.4% of rows).
+went on to win the point (46.3% of rows).
 
 ## What it found
 
 - **The learning generalises.** Tactics learned from scratch win +4.3 points more than untrained play against opponents met in training, and +5.8 against opponents never met (4-fold cross-validation over players).
-- **Situation predicts the point better than chance, not by much.** On unseen matches a decision tree is right 60.3% of the time (macro-F1 0.594) against 53.9% for always guessing the hitter wins; the most informative single facts are tactic chosen, incoming topspin, shots so far.
-- **Measured play recovers the real styles.** K-means on 14 style measures puts the counterpunchers together and the offensive baseliners together (adjusted Rand 0.211 against the known labels); KNN guesses 6 of 13 players' styles from their play alone.
-- **Net play is out of balance.** A pass down the line wins 58.0% of its points, a plain volley only 54.0% and a smash 74.2%; on tour the player at the net wins most of those points and a smash nearly always does. This is why serve-and-volley players struggle in the game, and it is the next thing to fix.
+- **Situation predicts the point better than chance, not by much.** On unseen matches a decision tree is right 60.4% of the time (macro-F1 0.600) against 53.5% for always guessing the hitter wins; the most informative single facts are tactic chosen, shots so far, opponent distance from net.
+- **Measured play recovers the real styles.** K-means on 14 style measures puts the counterpunchers together and the offensive baseliners together (adjusted Rand 0.211 against the known labels); KNN guesses 7 of 13 players' styles from their play alone.
+- **Net play is out of balance.** A pass down the line wins 54.8% of its points, a plain volley only 54.4% and a smash 79.7%; on tour the player at the net wins most of those points and a smash nearly always does. This is why serve-and-volley players struggle in the game, and it is the next thing to fix.
 
 ## 1. Looking at the data
 
@@ -32,22 +32,22 @@ cut into eight equal-count bins first):
 
 | Feature | r |
 |---|---|
-| hitter distance from net | -0.127 |
-| incoming topspin | -0.121 |
-| return of serve | -0.119 |
-| incoming pace | -0.117 |
-| control rating | +0.109 |
-| opponent control rating | -0.099 |
-| how stretched | -0.075 |
-| power rating | -0.073 |
-| spin rating | +0.064 |
-| opponent speed rating | -0.037 |
+| hitter distance from net | -0.130 |
+| return of serve | -0.120 |
+| incoming topspin | -0.116 |
+| incoming pace | -0.112 |
+| control rating | +0.111 |
+| opponent control rating | -0.106 |
+| how stretched | -0.074 |
+| power rating | -0.071 |
+| spin rating | +0.057 |
+| opponent speed rating | -0.052 |
 | shots so far | +0.030 |
-| aim distance from opponent | +0.015 |
-| contact height | +0.014 |
-| accuracy rating | +0.012 |
-| opponent distance from net | +0.012 |
-| opponent at the net | +0.005 |
+| aim distance from opponent | +0.027 |
+| contact height | +0.025 |
+| opponent distance from net | +0.015 |
+| accuracy rating | -0.004 |
+| opponent at the net | -0.000 |
 
 **Features that move together** (|r| ≥ 0.4), so a model gains little from having both:
 
@@ -55,58 +55,59 @@ cut into eight equal-count bins first):
 - incoming pace ↔ incoming topspin: r = 0.84
 - power rating ↔ control rating: r = -0.75
 - incoming pace ↔ return of serve: r = 0.74
-- incoming topspin ↔ return of serve: r = 0.67
+- incoming topspin ↔ return of serve: r = 0.68
 - how stretched ↔ incoming pace: r = 0.57
 - incoming topspin ↔ hitter distance from net: r = 0.48
-- how stretched ↔ return of serve: r = 0.43
-- opponent speed rating ↔ opponent control rating: r = 0.43
+- opponent speed rating ↔ opponent control rating: r = 0.44
+- how stretched ↔ return of serve: r = 0.42
 - contact height ↔ return of serve: r = 0.42
+- return of serve ↔ shots so far: r = -0.41
 
 **Win rate by tactic** (training rows):
 
 | Tactic | Shots | Hitter wins the point |
 |---|---|---|
-| putaway | 1,178 | 75.3% |
-| smash | 322 | 74.2% |
-| dropvolley | 359 | 68.5% |
-| passline | 1,625 | 58.0% |
-| angle | 3,400 | 55.1% |
-| volley | 1,034 | 54.0% |
-| deep | 17,682 | 49.2% |
-| drop | 490 | 49.2% |
-| behind | 2,751 | 46.3% |
-| cross | 11,605 | 45.2% |
-| open | 3,089 | 45.1% |
-| passcross | 946 | 40.0% |
-| safe | 5,756 | 39.0% |
-| approach | 1,634 | 39.0% |
-| slice | 4,922 | 36.7% |
-| line | 1,061 | 34.2% |
-| lob | 585 | 27.5% |
-| dip | 355 | 16.9% |
+| smash | 345 | 79.7% |
+| putaway | 1,159 | 73.9% |
+| dropvolley | 389 | 68.6% |
+| passline | 1,613 | 54.8% |
+| volley | 916 | 54.4% |
+| angle | 3,529 | 53.8% |
+| drop | 489 | 49.1% |
+| behind | 2,795 | 48.3% |
+| deep | 16,789 | 48.2% |
+| open | 2,994 | 45.6% |
+| cross | 12,012 | 44.8% |
+| approach | 1,609 | 42.6% |
+| passcross | 904 | 40.2% |
+| slice | 4,727 | 38.7% |
+| safe | 5,459 | 38.6% |
+| line | 1,049 | 35.1% |
+| lob | 545 | 30.3% |
+| dip | 360 | 17.8% |
 
 **Feature selection.** Keeping only the *m* features with the most mutual information, a depth-5 tree scores
 (5-fold cross-validation on the training set, macro-F1):
 
 | Features kept | Macro-F1 | Accuracy |
 |---|---|---|
-| 3 | 0.533 ± 0.015 | 57.0% |
-| 6 | 0.513 ± 0.022 | 56.9% |
-| 9 ← used | 0.598 ± 0.015 | 59.9% |
-| 12 | 0.576 ± 0.021 | 59.9% |
-| 18 | 0.575 ± 0.011 | 60.6% |
+| 3 | 0.512 ± 0.033 | 57.4% |
+| 6 | 0.534 ± 0.020 | 58.1% |
+| 9 | 0.583 ± 0.009 | 58.7% |
+| 12 ← used | 0.585 ± 0.014 | 60.6% |
+| 18 | 0.580 ± 0.013 | 60.4% |
 
-Kept: tactic chosen, incoming topspin, shots so far, opponent distance from net, return of serve, incoming pace, control rating, hitter distance from net, power rating.
+Kept: tactic chosen, shots so far, opponent distance from net, incoming topspin, return of serve, hitter distance from net, power rating, incoming pace, control rating, opponent control rating, stroke, spin rating.
 
 ## 2. Structure: the players' styles
 
 Each player's play is summed up in 14 measures taken from the matches, not from the ratings: attack, steady, defend, net, touch, pass, depth, rally, aces, df, serveWon, returnWon, winners, errors
 (shares of shots by kind, average distance from the net, rally length, serve and return points won, winners and
-errors per point). Standardised, then **PCA**: the first two components hold 54.0% and
-12.8% of the variance.
+errors per point). Standardised, then **PCA**: the first two components hold 50.4% and
+14.3% of the variance.
 
-- PC1: steady +0.34, depth +0.34, returnWon +0.33, net −0.33
-- PC2: touch +0.63, winners +0.37, aces −0.33, attack +0.29
+- PC1: returnWon +0.36, steady +0.35, attack +0.34, depth +0.34
+- PC2: winners −0.53, touch −0.52, errors −0.39, df −0.31
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="styles-dark.svg"><img src="styles-light.svg" alt="Players on the first two principal components, coloured by K-means cluster"></picture>
 
@@ -114,10 +115,10 @@ errors per point). Standardised, then **PCA**: the first two components hold 54.
 
 | k | Silhouette | Agreement with the known styles (adjusted Rand) |
 |---|---|---|
-| 2 ← chosen | 0.427 | 0.211 |
-| 3 | 0.260 | 0.480 |
-| 4 | 0.276 | 0.394 |
-| 5 | 0.141 | 0.610 |
+| 2 ← chosen | 0.392 | 0.211 |
+| 3 | 0.231 | 0.410 |
+| 4 | 0.207 | 0.395 |
+| 5 | 0.186 | 0.256 |
 
 - **Cluster 1:** Sampras (serve and volley), McEnroe (serve and volley)
 - **Cluster 2:** Djokovic (offensive baseliner), Nadal (offensive baseliner), Alcaraz (all-court), Federer (all-court), Sinner (offensive baseliner), Medvedev (counterpuncher), Zverev (offensive baseliner), de Minaur (counterpuncher), Borg (counterpuncher), Agassi (offensive baseliner), Murray (counterpuncher)
@@ -126,23 +127,23 @@ The known styles are the tennis world's labels: serve and volley (Sampras, McEnr
 offensive baseliner (Djokovic, Nadal, Sinner, Agassi, Zverev) and counterpuncher (Murray, Medvedev, de Minaur, Borg).
 
 **KNN, leave-one-out:** each player's style predicted from the three most similar other players (distance-weighted
-vote, measures standardised): **6 of 13** right (46.2%).
+vote, measures standardised): **7 of 13** right (53.8%).
 
 | Player | Known style | Predicted from play | Most similar player |
 |---|---|---|---|
-| Djokovic | offensive baseliner | offensive baseliner | Nadal |
-| Nadal | offensive baseliner | offensive baseliner | Agassi |
-| Alcaraz | all-court | all-court | Federer |
-| Federer | all-court | offensive baseliner ✗ | Sinner |
-| Sinner | offensive baseliner | offensive baseliner | Zverev |
-| Medvedev | counterpuncher | offensive baseliner ✗ | Zverev |
-| Zverev | offensive baseliner | offensive baseliner | Sinner |
-| de Minaur | counterpuncher | offensive baseliner ✗ | Agassi |
+| Djokovic | offensive baseliner | offensive baseliner | Sinner |
+| Nadal | offensive baseliner | offensive baseliner | Borg |
+| Alcaraz | all-court | offensive baseliner ✗ | Federer |
+| Federer | all-court | offensive baseliner ✗ | Sampras |
+| Sinner | offensive baseliner | offensive baseliner | Djokovic |
+| Medvedev | counterpuncher | offensive baseliner ✗ | de Minaur |
+| Zverev | offensive baseliner | offensive baseliner | Djokovic |
+| de Minaur | counterpuncher | offensive baseliner ✗ | Medvedev |
 | Sampras | serve and volley | all-court ✗ | Federer |
-| Borg | counterpuncher | offensive baseliner ✗ | Agassi |
-| Agassi | offensive baseliner | offensive baseliner | Borg |
-| Murray | counterpuncher | offensive baseliner ✗ | Medvedev |
-| McEnroe | serve and volley | all-court ✗ | Sampras |
+| Borg | counterpuncher | offensive baseliner ✗ | Nadal |
+| Agassi | offensive baseliner | offensive baseliner | de Minaur |
+| Murray | counterpuncher | counterpuncher | Medvedev |
+| McEnroe | serve and volley | serve and volley | Sampras |
 
 ## 3. Models: can a shot's situation predict the point?
 
@@ -150,46 +151,46 @@ Task: from one shot's situation and choice, predict whether its hitter wins the 
 features kept above:
 
 - **Decision tree** (CART, Gini impurity, leaves of at least 60 shots). Depth by cross-validation:
-depth 2: 0.505 · depth 3: 0.579 · depth 4: 0.592 · depth 6: 0.595 · depth 8: 0.598 · depth 10: 0.598 · depth 12: 0.587 · depth 14: 0.587 → **depth 8**.
+depth 2: 0.513 · depth 3: 0.539 · depth 4: 0.555 · depth 6: 0.594 · depth 8: 0.593 · depth 10: 0.596 · depth 12: 0.595 · depth 14: 0.589 → **depth 6**.
 - **KNN** (z-scored features, scaling fitted on each training fold only, distance-weighted vote; up to 5,000
-training rows per fold to keep the Θ(n²) cost reasonable). k by cross-validation: k=5: 0.563 · k=15: 0.573 · k=45: 0.585 · k=95: 0.580
+training rows per fold to keep the Θ(n²) cost reasonable). k by cross-validation: k=5: 0.554 · k=15: 0.571 · k=45: 0.578 · k=95: 0.575
 → **k = 45**.
 
 What a depth-3 tree on every feature learns (training set):
 
 ```
-47712 shots, 46%
-  if inSpin ≤ 4.14: 36497 shots, 50%
-    if oppControl ≤ 76.00: 7945 shots, 61%
-      if oppDepth ≤ 4.18: → hitter wins 42% (952 shots)
-      else: → hitter wins 64% (6993 shots)
-    else: 28552 shots, 47%
-      if depth ≤ 8.60: → hitter wins 68% (1935 shots)
-      else: → hitter wins 45% (26617 shots)
-  else: 11215 shots, 35%
-    if inPace ≤ 17.20: 5709 shots, 40%
-      if oppControl ≤ 76.00: → hitter wins 51% (1521 shots)
-      else: → hitter wins 37% (4188 shots)
-    else: 5506 shots, 30%
-      if gap ≤ 1.79: → hitter wins 34% (3344 shots)
-      else: → hitter wins 24% (2162 shots)
+47139 shots, 46%
+  if isReturn ≤ 0.50: 37717 shots, 49%
+    if oppControl ≤ 76.00: 8457 shots, 61%
+      if oppDepth ≤ 4.81: → hitter wins 45% (956 shots)
+      else: → hitter wins 63% (7501 shots)
+    else: 29260 shots, 46%
+      if depth ≤ 8.36: → hitter wins 69% (1896 shots)
+      else: → hitter wins 44% (27364 shots)
+  else: 9422 shots, 34%
+    if gap ≤ 2.37: 6317 shots, 38%
+      if inPace ≤ 17.37: → hitter wins 43% (2907 shots)
+      else: → hitter wins 34% (3410 shots)
+    else: 3105 shots, 26%
+      if oppControl ≤ 68.50: → hitter wins 37% (474 shots)
+      else: → hitter wins 24% (2631 shots)
 ```
 
-Most important features of the chosen tree (share of the impurity it removes): power 18.1%, inSpin 16.1%, oppControl 14.6%, depth 12.6%, oppDepth 8.4%, spin 5.1%, inPace 4.8%, gap 4.6%.
+Most important features of the chosen tree (share of the impurity it removes): oppControl 19.1%, isReturn 18.4%, power 16.7%, depth 13.0%, spin 6.5%, gap 5.1%, oppSpeed 4.5%, oppDepth 3.2%.
 
 ## 4. Evaluation on unseen matches
 
-**Split.** Shots of one match share players and conditions, so the split is by match: 18.8% of
+**Split.** Shots of one match share players and conditions, so the split is by match: 18.3% of
 rows (62 whole matches) are held out as the **test set** and used once, at the end.
 Everything above — feature selection, depth, k — was chosen by **5-fold cross-validation inside the training set**,
 also grouped by match.
 
 | Model (test set) | Accuracy | Precision | Recall | F1 | Macro-F1 |
 |---|---|---|---|---|---|
-| Always "the hitter wins" (baseline) | 53.9% | 0.0% | 0.0% | 0.000 | 0.350 |
-| Tactic only (its training win rate) | 56.3% | 58.2% | 19.0% | 0.287 | 0.486 |
-| Decision tree, depth 8 | 60.3% | 58.1% | 49.7% | 0.536 | 0.594 |
-| KNN, k = 45 | 59.6% | 56.8% | 52.6% | 0.546 | 0.591 |
+| Always "the hitter wins" (baseline) | 53.5% | 0.0% | 0.0% | 0.000 | 0.349 |
+| Tactic only (its training win rate) | 56.4% | 59.5% | 19.1% | 0.289 | 0.487 |
+| Decision tree, depth 6 | 60.4% | 57.8% | 54.5% | 0.561 | 0.600 |
+| KNN, k = 45 | 60.5% | 58.6% | 50.7% | 0.544 | 0.598 |
 
 Positive class: the hitter wins the point.
 
@@ -197,12 +198,12 @@ Positive class: the hitter wins the point.
 
 | Model | True positive | False negative | False positive | True negative |
 |---|---|---|---|---|
-| Tactic only | 973 | 4141 | 699 | 5269 |
-| Decision tree | 2544 | 2570 | 1835 | 4133 |
-| KNN | 2690 | 2424 | 2048 | 3920 |
+| Tactic only | 935 | 3963 | 637 | 5009 |
+| Decision tree | 2667 | 2231 | 1946 | 3700 |
+| KNN | 2482 | 2416 | 1751 | 3895 |
 
-**Reading it.** The models beat the baseline by 6.4 points of accuracy:
-a single shot's situation does carry information about the point — chiefly tactic chosen, incoming topspin, shots so far — but
+**Reading it.** The models beat the baseline by 6.9 points of accuracy:
+a single shot's situation does carry information about the point — chiefly tactic chosen, shots so far, opponent distance from net — but
 tennis points are long chains of shots, and most of the outcome is decided later. That is the honest ceiling for
 this task, and it is why the players learn from whole points rather than from single shots.
 

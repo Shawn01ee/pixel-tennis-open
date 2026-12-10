@@ -9,8 +9,8 @@ by playing. This page is the record of that learning. It is rebuilt by `tools/tr
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="learning-dark.svg"><img src="learning-light.svg" alt="Learning curve: share of points trained players win against untrained twins, by rounds of self-play"></picture>
 
-After **100 rounds** of self-play (666,148 points), a trained player wins **53.9% of points** and
-**75.6% of sets** against an untrained copy of itself — same serve, same speed, same strokes, only the decisions
+After **104 rounds** of self-play (693,250 points), a trained player wins **53.6% of points** and
+**66.7% of sets** against an untrained copy of itself — same serve, same speed, same strokes, only the decisions
 differ. Before any training the same measurement gave 50.9% (50% is the expected value; the rest is noise in
 a sample of 2,505 points).
 
@@ -50,6 +50,7 @@ a sample of 2,505 points).
 | 2026-12-07 | 92 | 612,664 | 53.7% | 73.1% | 3,424 |
 | 2026-12-08 | 96 | 639,443 | 54.1% | 78.2% | 3,552 |
 | 2026-12-09 | 100 | 666,148 | 53.9% | 75.6% | 3,504 |
+| 2026-12-10 | 104 | 693,250 | 53.6% | 66.7% | 3,267 |
 
 Each row is one measurement. A single measurement of all players is good to about ±1 percentage point; one player's
 bar in the second chart rests on far fewer points and is good to about ±3.
@@ -79,224 +80,224 @@ bar in the second chart rests on far fewer points and is good to about ±3.
 What each player came to prefer and to avoid. The number is how far the tactic's learned value sits above or below
 the average of the other choices in the same situation.
 
-<details><summary><b>Djokovic</b> — 54.6% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Opponent at the net, backhand | pass down the line | +0.59 |
-| Opponent at the net, forehand | pass down the line | +0.58 |
-| Short ball, opponent in the middle | cross-court | +0.42 |
-| Backhand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.39 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Opponent at the net, backhand | low at the feet | -0.55 |
-| Opponent at the net, forehand | low at the feet | -0.52 |
-| Return of a second serve | cross-court | -0.41 |
-
-</details>
-
-<details><summary><b>Nadal</b> — 53.9% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Opponent at the net, forehand | pass down the line | +0.55 |
-| Forehand rally, opponent covering cross-court, hurried | heavy and deep down the middle | +0.55 |
-| Short ball, opponent covering cross-court | sharp angle | +0.46 |
-| Return of a second serve | heavy and deep down the middle | +0.43 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Forehand rally, opponent in the middle | drop shot | -0.51 |
-| First ball after own serve, forehand | drop shot | -0.47 |
-| Short ball, opponent covering cross-court | drop shot | -0.45 |
-
-</details>
-
-<details><summary><b>Alcaraz</b> — 53.7% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Short ball, opponent in the middle | drop shot | +0.81 |
-| Short ball, opponent covering cross-court | drop shot | +0.73 |
-| Backhand rally, opponent in the middle | drop shot | +0.67 |
-| First ball after own serve, backhand | drop shot | +0.66 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Short ball, opponent in the middle | down the line | -0.58 |
-| Short ball, opponent caught on the line side | down the line | -0.58 |
-| Short ball, opponent covering cross-court | hard into the open court | -0.50 |
-
-</details>
-
-<details><summary><b>Federer</b> — 53.4% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Short ball, opponent in the middle | cross-court | +0.56 |
-| Short ball, opponent covering cross-court | sharp angle | +0.44 |
-| Short ball, opponent caught on the line side | cross-court | +0.40 |
-| Short ball, opponent covering cross-court | cross-court | +0.40 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Short ball, opponent caught on the line side | approach and come in | -0.41 |
-| Second serve placement, right court | down the T | -0.38 |
-| Short ball, opponent in the middle | approach and come in | -0.35 |
-
-</details>
-
-<details><summary><b>Sinner</b> — 55.9% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Short ball, opponent in the middle | cross-court | +0.54 |
-| Opponent at the net, backhand | pass down the line | +0.52 |
-| Short ball, opponent caught on the line side | cross-court | +0.38 |
-| Short ball, opponent covering cross-court | cross-court | +0.36 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Short ball, opponent caught on the line side | approach and come in | -0.57 |
-| Short ball, opponent caught on the line side | down the line | -0.40 |
-| Forehand rally, opponent covering cross-court | drop shot | -0.39 |
-
-</details>
-
-<details><summary><b>Medvedev</b> — 55.6% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Forehand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.51 |
-| Forehand rally, opponent caught on the line side | heavy and deep down the middle | +0.45 |
-| First ball after own serve, forehand | heavy and deep down the middle | +0.42 |
-| Backhand rally, opponent in the middle, hurried | behind the opponent | +0.39 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Opponent at the net, backhand | low at the feet | -0.45 |
-| Forehand rally, opponent caught on the line side | down the line | -0.44 |
-| Opponent at the net, forehand | low at the feet | -0.43 |
-
-</details>
-
-<details><summary><b>Zverev</b> — 56.3% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Opponent at the net, forehand | pass down the line | +0.50 |
-| Short ball, opponent covering cross-court | cross-court | +0.44 |
-| Short ball, opponent caught on the line side | sharp angle | +0.44 |
-| Opponent at the net, backhand | pass down the line | +0.42 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Opponent at the net, forehand | low at the feet | -0.51 |
-| Short ball, opponent caught on the line side | approach and come in | -0.49 |
-| Opponent at the net, backhand | low at the feet | -0.48 |
-
-</details>
-
-<details><summary><b>de Minaur</b> — 52.2% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Forehand rally, opponent covering cross-court, hurried | heavy and deep down the middle | +0.47 |
-| Opponent at the net, forehand | pass down the line | +0.46 |
-| Return of a second serve | safe and deep | +0.43 |
-| Opponent at the net, backhand | pass down the line | +0.43 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Opponent at the net, backhand | low at the feet | -0.53 |
-| First ball after own serve, backhand | down the line | -0.45 |
-| Forehand rally, opponent covering cross-court, hurried | down the line | -0.43 |
-
-</details>
-
-<details><summary><b>Sampras</b> — 48.5% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Backhand rally, opponent caught on the line side | drop shot | +0.42 |
-| Short ball, opponent in the middle | sharp angle | +0.39 |
-| Second serve placement, right court | into the body | +0.34 |
-| Short ball, opponent covering cross-court | cross-court | +0.31 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Second serve placement, right court | down the T | -0.40 |
-| Short ball, opponent in the middle | hard into the open court | -0.35 |
-| Forehand rally, opponent in the middle, hurried | cross-court | -0.34 |
-
-</details>
-
-<details><summary><b>Borg</b> — 56.8% of points against the untrained twin</summary>
+<details><summary><b>Djokovic</b> — 51.3% of points against the untrained twin</summary>
 
 | Situation | Prefers | Value |
 |---|---|---|
 | Opponent at the net, forehand | pass down the line | +0.51 |
-| Opponent at the net, backhand | pass down the line | +0.51 |
-| Return of a second serve | safe and deep | +0.45 |
+| Short ball, opponent in the middle | cross-court | +0.49 |
+| Opponent at the net, backhand | pass down the line | +0.47 |
+| Backhand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.38 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Opponent at the net, forehand | low at the feet | -0.52 |
+| Opponent at the net, backhand | low at the feet | -0.44 |
+| Short ball, opponent caught on the line side | approach and come in | -0.39 |
+
+</details>
+
+<details><summary><b>Nadal</b> — 54.2% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, forehand | pass down the line | +0.65 |
+| Short ball, opponent covering cross-court | sharp angle | +0.49 |
+| Opponent at the net, backhand | pass down the line | +0.46 |
+| Return of a second serve | safe and deep | +0.46 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Forehand rally, opponent in the middle | drop shot | -0.48 |
+| First ball after own serve, forehand | drop shot | -0.47 |
+| Short ball, opponent covering cross-court | drop shot | -0.46 |
+
+</details>
+
+<details><summary><b>Alcaraz</b> — 58.3% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Short ball, opponent covering cross-court | drop shot | +0.85 |
+| Short ball, opponent in the middle | drop shot | +0.82 |
+| Forehand rally, opponent covering cross-court | drop shot | +0.82 |
+| Backhand rally, opponent in the middle | drop shot | +0.70 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Short ball, opponent caught on the line side | down the line | -0.58 |
+| Short ball, opponent covering cross-court | down the line | -0.52 |
+| Short ball, opponent covering cross-court | approach and come in | -0.48 |
+
+</details>
+
+<details><summary><b>Federer</b> — 54.5% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Short ball, opponent in the middle | sharp angle | +0.52 |
+| Opponent at the net, backhand | pass down the line | +0.40 |
+| Short ball, opponent covering cross-court | sharp angle | +0.40 |
+| Short ball, opponent caught on the line side | cross-court | +0.38 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| First ball after own serve, backhand | drop shot | -0.40 |
+| Short ball, opponent caught on the line side | approach and come in | -0.37 |
+| First ball after own serve, forehand | drop shot | -0.35 |
+
+</details>
+
+<details><summary><b>Sinner</b> — 53% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Short ball, opponent in the middle | cross-court | +0.51 |
+| Opponent at the net, backhand | pass down the line | +0.37 |
+| Short ball, opponent covering cross-court | cross-court | +0.36 |
+| Forehand rally, opponent caught on the line side | heavy and deep down the middle | +0.32 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Short ball, opponent caught on the line side | approach and come in | -0.47 |
+| Return of a second serve against a serve-and-volleyer | low at the feet | -0.44 |
+| Short ball, opponent in the middle | approach and come in | -0.39 |
+
+</details>
+
+<details><summary><b>Medvedev</b> — 52% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, backhand | pass down the line | +0.54 |
+| Backhand rally, opponent covering cross-court, hurried | heavy and deep down the middle | +0.42 |
+| Forehand rally, opponent covering cross-court, hurried | heavy and deep down the middle | +0.41 |
 | Forehand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.40 |
 
 | Situation | Avoids | Value |
 |---|---|---|
-| Opponent at the net, backhand | low at the feet | -0.61 |
-| Second serve placement, right court | down the T | -0.51 |
-| Opponent at the net, forehand | low at the feet | -0.45 |
-
-</details>
-
-<details><summary><b>Agassi</b> — 53.3% of points against the untrained twin</summary>
-
-| Situation | Prefers | Value |
-|---|---|---|
-| Opponent at the net, backhand | pass down the line | +0.62 |
-| Opponent at the net, forehand | pass down the line | +0.52 |
-| Short ball, opponent covering cross-court | cross-court | +0.46 |
-| First ball after own serve, backhand | heavy and deep down the middle | +0.41 |
-
-| Situation | Avoids | Value |
-|---|---|---|
-| Opponent at the net, forehand | low at the feet | -0.55 |
-| Opponent at the net, backhand | low at the feet | -0.55 |
+| Opponent at the net, backhand | low at the feet | -0.57 |
+| Forehand rally, opponent caught on the line side | down the line | -0.47 |
 | Return of a second serve against a serve-and-volleyer | low at the feet | -0.44 |
 
 </details>
 
-<details><summary><b>Murray</b> — 57.1% of points against the untrained twin</summary>
+<details><summary><b>Zverev</b> — 57.8% of points against the untrained twin</summary>
 
 | Situation | Prefers | Value |
 |---|---|---|
-| Opponent at the net, forehand | pass down the line | +0.74 |
-| Opponent at the net, backhand | pass down the line | +0.55 |
-| Forehand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.49 |
-| Backhand rally, opponent in the middle | heavy and deep down the middle | +0.38 |
+| First ball after own serve, backhand | heavy and deep down the middle | +0.38 |
+| Short ball, opponent covering cross-court | cross-court | +0.37 |
+| Forehand rally, opponent caught on the line side | slice | +0.36 |
+| Opponent at the net, forehand | pass down the line | +0.36 |
 
 | Situation | Avoids | Value |
 |---|---|---|
-| Opponent at the net, forehand | low at the feet | -0.57 |
-| Forehand rally, opponent covering cross-court | drop shot | -0.51 |
-| Opponent at the net, forehand | lob | -0.50 |
+| Short ball, opponent caught on the line side | down the line | -0.43 |
+| Opponent at the net, backhand | low at the feet | -0.37 |
+| Forehand rally, opponent caught on the line side | down the line | -0.37 |
 
 </details>
 
-<details><summary><b>McEnroe</b> — 51.7% of points against the untrained twin</summary>
+<details><summary><b>de Minaur</b> — 51.1% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, backhand | pass down the line | +0.55 |
+| Forehand rally, opponent covering cross-court, hurried | heavy and deep down the middle | +0.46 |
+| First ball after own serve, backhand | slice | +0.41 |
+| Backhand rally, opponent caught on the line side | slice | +0.40 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| First ball after own serve, backhand | down the line | -0.45 |
+| First ball after own serve, forehand | drop shot | -0.44 |
+| Forehand rally, opponent covering cross-court, hurried | down the line | -0.44 |
+
+</details>
+
+<details><summary><b>Sampras</b> — 52.9% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Backhand rally, opponent caught on the line side | drop shot | +0.39 |
+| Short ball, opponent covering cross-court | cross-court | +0.36 |
+| Forehand rally, opponent caught on the line side | drop shot | +0.34 |
+| Opponent at the net, forehand | cross-court pass | +0.33 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Opponent at the net, backhand | low at the feet | -0.33 |
+| Short ball, opponent covering cross-court | down the line | -0.33 |
+| Second serve placement, right court | down the T | -0.32 |
+
+</details>
+
+<details><summary><b>Borg</b> — 59.6% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, backhand | pass down the line | +0.56 |
+| Opponent at the net, forehand | pass down the line | +0.45 |
+| Forehand rally, opponent caught on the line side, hurried | heavy and deep down the middle | +0.37 |
+| Forehand rally, opponent caught on the line side | heavy and deep down the middle | +0.37 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Opponent at the net, backhand | low at the feet | -0.60 |
+| Second serve placement, right court | down the T | -0.52 |
+| Opponent at the net, forehand | low at the feet | -0.41 |
+
+</details>
+
+<details><summary><b>Agassi</b> — 55.4% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, backhand | pass down the line | +0.58 |
+| Opponent at the net, forehand | pass down the line | +0.50 |
+| Short ball, opponent covering cross-court | sharp angle | +0.38 |
+| Short ball, opponent in the middle | cross-court | +0.37 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Opponent at the net, forehand | low at the feet | -0.58 |
+| Opponent at the net, backhand | low at the feet | -0.51 |
+| Second serve placement, right court | down the T | -0.48 |
+
+</details>
+
+<details><summary><b>Murray</b> — 54.5% of points against the untrained twin</summary>
+
+| Situation | Prefers | Value |
+|---|---|---|
+| Opponent at the net, forehand | pass down the line | +0.69 |
+| Return of a first serve | heavy and deep down the middle | +0.44 |
+| Second serve type, left court | kick | +0.43 |
+| Short ball, opponent in the middle | sharp angle | +0.41 |
+
+| Situation | Avoids | Value |
+|---|---|---|
+| Opponent at the net, forehand | low at the feet | -0.60 |
+| Opponent at the net, backhand | low at the feet | -0.59 |
+| Forehand rally, opponent covering cross-court | drop shot | -0.49 |
+
+</details>
+
+<details><summary><b>McEnroe</b> — 45.9% of points against the untrained twin</summary>
 
 | Situation | Prefers | Value |
 |---|---|---|
 | Short ball, opponent in the middle | drop shot | +0.66 |
-| Short ball, opponent covering cross-court | drop shot | +0.63 |
-| First ball after own serve, forehand | drop shot | +0.55 |
-| Short ball, opponent caught on the line side | drop shot | +0.55 |
+| Short ball, opponent covering cross-court | drop shot | +0.62 |
+| Short ball, opponent caught on the line side | drop shot | +0.58 |
+| First ball after own serve, forehand | drop shot | +0.49 |
 
 | Situation | Avoids | Value |
 |---|---|---|
-| Short ball, opponent covering cross-court | hard into the open court | -0.50 |
-| Backhand rally, opponent in the middle, hurried | cross-court | -0.42 |
-| Short ball, opponent caught on the line side | hard into the open court | -0.41 |
+| First ball after own serve, forehand | behind the opponent | -0.44 |
+| Short ball, opponent covering cross-court | hard into the open court | -0.41 |
+| Short ball, opponent caught on the line side | down the line | -0.39 |
 
 </details>
 
