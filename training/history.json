@@ -780,5 +780,28 @@
    "Murray": 59.1,
    "McEnroe": 49.3
   }
+ },
+ {
+  "date": "2026-12-12",
+  "round": 112,
+  "points": 746722,
+  "overall": 54.2,
+  "sets": 75.6,
+  "evalPoints": 3281,
+  "players": {
+   "Djokovic": 54.9,
+   "Nadal": 56.3,
+   "Alcaraz": 60.1,
+   "Federer": 52.8,
+   "Sinner": 53.2,
+   "Medvedev": 51.6,
+   "Zverev": 52.5,
+   "de Minaur": 51.8,
+   "Sampras": 49.8,
+   "Borg": 61.1,
+   "Agassi": 53.5,
+   "Murray": 58.9,
+   "McEnroe": 53.4
+  }
  }
 ]
