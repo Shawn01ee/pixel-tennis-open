@@ -1263,5 +1263,28 @@
    "Murray": 52.4,
    "McEnroe": 51.1
   }
+ },
+ {
+  "date": "2027-01-01",
+  "round": 196,
+  "points": 1308927,
+  "overall": 53.7,
+  "sets": 71.8,
+  "evalPoints": 3518,
+  "players": {
+   "Djokovic": 51.7,
+   "Nadal": 52.2,
+   "Alcaraz": 55.2,
+   "Federer": 56.9,
+   "Sinner": 51,
+   "Medvedev": 58.5,
+   "Zverev": 53.6,
+   "de Minaur": 52.4,
+   "Sampras": 52.9,
+   "Borg": 56.7,
+   "Agassi": 54.7,
+   "Murray": 54.7,
+   "McEnroe": 48
+  }
  }
 ]
